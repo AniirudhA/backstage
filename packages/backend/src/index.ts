@@ -10,6 +10,14 @@ import { createBackend } from '@backstage/backend-defaults';
 
 const backend = createBackend();
 
+// auth plugin
+backend.add(import('@backstage/plugin-auth-backend'));
+// See https://backstage.io/docs/backend-system/building-backends/migrating#the-auth-plugin
+// backend.add(import('@backstage/plugin-auth-backend-module-guest-provider'));
+// // See https://backstage.io/docs/auth/guest/provider
+// backend.add(import('@backstage-community/plugin-catalog-backend-module-keycloak'));
+backend.add(import('@backstage/plugin-auth-backend-module-oidc-provider'));
+
 backend.add(import('@backstage/plugin-app-backend'));
 backend.add(import('@backstage/plugin-proxy-backend'));
 
@@ -23,11 +31,9 @@ backend.add(
 // techdocs plugin
 backend.add(import('@backstage/plugin-techdocs-backend'));
 
-// auth plugin
-backend.add(import('@backstage/plugin-auth-backend'));
-// See https://backstage.io/docs/backend-system/building-backends/migrating#the-auth-plugin
-backend.add(import('@backstage/plugin-auth-backend-module-guest-provider'));
-// See https://backstage.io/docs/auth/guest/provider
+
+
+
 
 // catalog plugin
 backend.add(import('@backstage/plugin-catalog-backend'));
@@ -62,5 +68,205 @@ backend.add(import('@backstage/plugin-kubernetes-backend'));
 // notifications and signals plugins
 backend.add(import('@backstage/plugin-notifications-backend'));
 backend.add(import('@backstage/plugin-signals-backend'));
+// import { stringifyEntityRef, DEFAULT_NAMESPACE } from '@backstage/catalog-model';
+
+
+// import { createBackendModule } from '@backstage/backend-plugin-api';
+// import {
+//   authProvidersExtensionPoint,
+//   createOAuthProviderFactory,
+// } from '@backstage/plugin-auth-node';
+// import { oidcAuthenticator } from '@backstage/plugin-auth-backend-module-oidc-provider';
+
+// const myAuthProviderModule = createBackendModule({
+//   // This ID must be exactly "auth" because that's the plugin it targets
+//   pluginId: 'auth',
+//   // This ID must be unique, but can be anything
+//   moduleId: 'keycloak-auth-provider',
+//   register(reg) {
+//     reg.registerInit({
+//       deps: { providers: authProvidersExtensionPoint },
+//       async init({ providers }) {
+//         providers.registerProvider({
+//           // This ID must match the actual provider config, e.g. addressing
+//           // auth.providers.keycloak means that this must be "keycloak".
+//           providerId: 'keycloak',
+//           // Use createProxyAuthProviderFactory instead if it's one of the proxy
+//           // based providers rather than an OAuth based one
+//           factory: createOAuthProviderFactory({
+//             // For more info about authenticators please see https://backstage.io/docs/auth/add-auth-provider/#adding-an-oauth-based-provider
+//             authenticator: oidcAuthenticator,
+//             async signInResolver(info, ctx) {
+
+//               const result = info.result as unknown as {
+//                 userinfo: {
+//                   email?: string;
+//                   preferred_username?: string;
+//                   sub: string;
+//                 };
+//               };
+
+//               const userInfo = result.userinfo;
+
+//               const userRef = stringifyEntityRef({
+//                 kind: 'User',
+//                 name: userInfo.preferred_username ?? userInfo.sub,
+//                 namespace: DEFAULT_NAMESPACE,
+//               });
+
+//               return ctx.issueToken({
+//                 claims: {
+//                   sub: userRef,
+//                   ent: [userRef],
+//                 },
+//               });
+//             }
+
+//           }),
+//         });
+//       },
+//     });
+//   },
+// });
+// //...
+
+// backend.add(myAuthProviderModule);
+
+//...
+
+
+// import { createBackendModule } from '@backstage/backend-plugin-api';
+// import {
+//   authProvidersExtensionPoint,
+//   createOAuthProviderFactory,
+// } from '@backstage/plugin-auth-node';
+// import { oidcAuthenticator } from '@backstage/plugin-auth-backend-module-oidc-provider';
+// import { stringifyEntityRef, DEFAULT_NAMESPACE } from '@backstage/catalog-model';
+// const myAuthProviderModule = createBackendModule({
+//   pluginId: 'auth',
+//   moduleId: 'keycloak',
+//   register(reg) {
+//     reg.registerInit({
+//       deps: { providers: authProvidersExtensionPoint },
+//       async init({ providers }) {
+//         providers.registerProvider({
+//           providerId: 'keycloak',
+//           factory: createOAuthProviderFactory({
+//             authenticator: oidcAuthenticator,
+//             async signInResolver(info, ctx) {
+
+//               const result = info.result as any;
+//               const userInfo = result.userinfo;
+
+//               if (!userInfo.email) {
+//                 throw new Error('Email not found in Keycloak token');
+//               }
+
+//               const name = userInfo.email.split('@')[0];
+
+
+//               const userRef = stringifyEntityRef({
+//                 kind: 'User',
+//                 name,
+//                 namespace: DEFAULT_NAMESPACE,
+//               });
+
+
+//               return ctx.issueToken({
+//                 claims: {
+//                   sub: userRef,
+//                   ent: [userRef],
+//                 },
+//               });
+//             },
+//           }),
+//         });
+//       },
+//     });
+//   },
+// });
+
+// backend.add(myAuthProviderModule);
+
+
+
+// import { createBackendModule } from '@backstage/backend-plugin-api';
+// import { githubAuthenticator } from '@backstage/plugin-auth-backend-module-github-provider';
+
+
+// import {
+//   authProvidersExtensionPoint,
+//   createOAuthProviderFactory,
+// } from '@backstage/plugin-auth-node';  
+// import { stringifyEntityRef } from '@backstage/catalog-model';
+
+// const customAuthResolver = createBackendModule({
+//   // This ID must be exactly "auth" because that's the plugin it targets
+//   pluginId: 'auth',
+//   // This ID must be unique, but can be anything
+//   moduleId: 'custom-auth-provider',
+//   register(reg) {
+//     reg.registerInit({
+//       deps: { providers: authProvidersExtensionPoint },
+//       async init({ providers }) {
+//         providers.registerProvider({
+//           // This ID must match the actual provider config, e.g. addressing
+//           // auth.providers.github means that this must be "github".
+//           providerId: 'github',
+//           // Use createProxyAuthProviderFactory instead if it's one of the proxy
+//           // based providers rather than an OAuth based one
+//           factory: createOAuthProviderFactory({
+//             authenticator: githubAuthenticator,
+//             async signInResolver(info, ctx) {
+//               /*********************************************************************
+//                * Custom resolver code goes here, see farther down in this article! *
+//                * "info" is the sign in result from the upstream (github here), and *
+//                * "ctx" contains useful utilities for token issuance etc.           *
+//                *********************************************************************/
+//               const { profile: { email } } = info;
+//               // Profiles are not always guaranteed to have an email address.
+//               // You can also find more provider-specific information in `info.result`.
+//               // It typically contains a `fullProfile` object as well as ID and/or access
+//               // tokens that you can use for additional lookups.
+//               if (!email) {
+//                 throw new Error('User profile contained no email');
+//               }
+
+//               // You can add your own custom validation logic here.
+//               // Logins can be prevented by throwing an error like the one above.
+//               // myEmailValidator(email);
+
+//               // This example resolver simply uses the local part of the email as the name.
+//               const [userId] = email.split('@');
+
+//               // This helper function handles sign-in by looking up a user in the catalog.
+//               // The lookup can be done either by reference, annotations, or custom filters.
+//               //
+//               // The helper also issues a token for the user, using the standard group
+//               // membership logic to determine the ownership references of the user.
+//               //
+//               // There are a number of other methods on the ctx, feel free to explore them!
+//               const userEntity = stringifyEntityRef({
+//                 kind: 'User',
+//                 name: userId,
+//                 namespace: 'default',
+//               });
+
+//               return ctx.issueToken({
+//                 claims: {
+//                   sub: userEntity,
+//                   ent: [userEntity],
+//                 },
+//               });
+//             },
+//           }),
+//         });
+//       },
+//     });
+//   },
+// });
+
+// backend.add(customAuthResolver);
+
 
 backend.start();
