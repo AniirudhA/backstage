@@ -3,15 +3,42 @@
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
-  name: guest
+  name: tulasi
 spec:
-  memberOf: [guests]
+  profile:
+    displayName: Tulasi
+    email: tulasi.g@taomish.com
+  memberOf: [admin]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: anirudh
+spec:
+  profile:
+    displayName: Anirudh
+    email: anirudh.a@taomish.com
+  memberOf: [admin]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: boddu
+spec:
+  profile:
+    displayName: Boddu Y
+    email: boddu.y@taomish.com
+  memberOf:
+    - admin
 ---
 # https://backstage.io/docs/features/software-catalog/descriptor-format#kind-group
 apiVersion: backstage.io/v1alpha1
 kind: Group
 metadata:
-  name: guests
+  name: admin
 spec:
   type: team
   children: []
+
+

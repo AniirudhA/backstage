@@ -1,55 +1,99 @@
-app:
-  # Should be the same as backend.baseUrl when using the `app-backend` plugin.
-  baseUrl: http://localhost:7007
+# app:
+#   # Should be the same as backend.baseUrl when using the `app-backend` plugin.
+#   baseUrl: http://localhost:7007
 
-backend:
-  # Note that the baseUrl should be the URL that the browser and other clients
-  # should use when communicating with the backend, i.e. it needs to be
-  # reachable not just from within the backend host, but from all of your
-  # callers. When its value is "http://localhost:7007", it's strictly private
-  # and can't be reached by others.
-  baseUrl: http://localhost:7007
-  # The listener can also be expressed as a single <host>:<port> string. In this case we bind to
-  # all interfaces, the most permissive setting. The right value depends on your specific deployment.
-  listen: ':7007'
+# backend:
+#   # Note that the baseUrl should be the URL that the browser and other clients
+#   # should use when communicating with the backend, i.e. it needs to be
+#   # reachable not just from within the backend host, but from all of your
+#   # callers. When its value is "http://localhost:7007", it's strictly private
+#   # and can't be reached by others.
+#   baseUrl: http://localhost:7007
+#   # The listener can also be expressed as a single <host>:<port> string. In this case we bind to
+#   # all interfaces, the most permissive setting. The right value depends on your specific deployment.
+#   listen: ':7007'
 
-  # config options: https://node-postgres.com/apis/client
-  database:
-    client: pg
-    connection:
-      host: ${POSTGRES_HOST}
-      port: ${POSTGRES_PORT}
-      user: ${POSTGRES_USER}
-      password: ${POSTGRES_PASSWORD}
-      # https://node-postgres.com/features/ssl
-      # you can set the sslmode configuration option via the `PGSSLMODE` environment variable
-      # see https://www.postgresql.org/docs/current/libpq-ssl.html Table 33.1. SSL Mode Descriptions (e.g. require)
-      # ssl:
-      #   ca: # if you have a CA file and want to verify it you can uncomment this section
-      #     $file: <file-path>/ca/server.crt
+#   # config options: https://node-postgres.com/apis/client
+#   database:
+#     client: pg
+#     connection:
+#       host: ${POSTGRES_HOST}
+#       port: ${POSTGRES_PORT}
+#       user: ${POSTGRES_USER}
+#       password: ${POSTGRES_PASSWORD}
+#       database: ${POSTGRES_DB}
+#       # https://node-postgres.com/features/ssl
+#       # you can set the sslmode configuration option via the `PGSSLMODE` environment variable
+#       # see https://www.postgresql.org/docs/current/libpq-ssl.html Table 33.1. SSL Mode Descriptions (e.g. require)
+#       # ssl:
+#       #   ca: # if you have a CA file and want to verify it you can uncomment this section
+#       #     $file: <file-path>/ca/server.crt
 
-auth:
-  providers:
-    guest: {}
+# auth:
+#   # see https://backstage.io/docs/auth/ to learn about auth providers
+#   environment: development
+#   session:
+#     secret: backstage-dev-secret-1234567890
+#   providers:
+#     # See https://backstage.io/docs/auth/guest/provider
+#     # guest:
+#     #   dangerouslyAllowOutsideDevelopment: true
+#     # keycloak:
+#     #   development:
+#     #     clientId: ${KEYCLOAK_CLIENT_ID}
+#     #     clientSecret: ${KEYCLOAK_CLIENT_SECRET}
+#     #     realm: backstage
+#     #     authServerUrl: http://localhost:8080
+#     #     signIn:
+#     #       resolvers:
+#     #         - resolver: usernameMatchingUserEntityName
 
-catalog:
-  # Overrides the default list locations from app-config.yaml as these contain example data.
-  # See https://backstage.io/docs/features/software-catalog/#adding-components-to-the-catalog for more details
-  # on how to get entities into the catalog.
-  locations:
-    # Local example data, replace this with your production config, these are intended for demo use only.
-    # File locations are relative to the backend process, typically in a deployed context, such as in a Docker container, this will be the root
-    - type: file
-      target: ./examples/entities.yaml
+#     keycloak:
+#       development:
+#         metadataUrl: ${KEYCLOAK_METADATA_URL}
+#         clientId: ${KEYCLOAK_CLIENT_ID}
+#         clientSecret: ${KEYCLOAK_CLIENT_SECRET}
+#         prompt: auto # Recommended to ensure login prompt appears
+#         signIn:
+#           resolvers:
+#           - resolver: emailMatchingUserEntityProfileEmail
+#     # github:
+#     #   development:
+#     #     clientId: ${GITHUB_CLIENT_ID}
+#     #     clientSecret: ${GITHUB_CLIENT_SECRET}
+#     #     signIn:
+#     #       resolvers:
+#     #         - resolver: usernameMatchingUserEntityName
+#     # bitbucket:
+#     #   development:
+#     #     clientId: ${BITBUCKET_CLIENT_ID}
+#     #     clientSecret: ${BITBUCKET_CLIENT_SECRET}
+#     #     ## uncomment to set lifespan of user session
+#     #     # sessionDuration: { hours: 24 } # supports `ms` library format (e.g. '24h', '2 days'), ISO duration, "human duration" as used in code
+#     #     signIn:
+#     #       resolvers:
+#     #         # See https://backstage.io/docs/auth/bitbucket/provider#resolvers for more resolvers
+#     #         - resolver: userIdMatchingUserEntityAnnotation
+  
 
-    # Local example template
-    - type: file
-      target: ./examples/template/template.yaml
-      rules:
-        - allow: [Template]
+# catalog:
+#   # Overrides the default list locations from app-config.yaml as these contain example data.
+#   # See https://backstage.io/docs/features/software-catalog/#adding-components-to-the-catalog for more details
+#   # on how to get entities into the catalog.
+#   locations:
+#     # Local example data, replace this with your production config, these are intended for demo use only.
+#     # File locations are relative to the backend process, typically in a deployed context, such as in a Docker container, this will be the root
+#     - type: file
+#       target: ./examples/entities.yaml
 
-    # Local example organizational data
-    - type: file
-      target: ./examples/org.yaml
-      rules:
-        - allow: [User, Group]
+#     # Local example template
+#     - type: file
+#       target: ./examples/template/template.yaml
+#       rules:
+#         - allow: [Template]
+
+#     # Local example organizational data
+#     - type: file
+#       target: ./examples/org.yaml
+#       rules:
+#         - allow: [User, Group]

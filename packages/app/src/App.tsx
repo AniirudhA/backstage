@@ -24,7 +24,7 @@ import { apis } from './apis';
 import { entityPage } from './components/catalog/EntityPage';
 import { searchPage } from './components/search/SearchPage';
 import { Root } from './components/Root';
-
+ 
 import {
   AlertDisplay,
   OAuthRequestDialog,
@@ -37,7 +37,17 @@ import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
 import { NotificationsPage } from '@backstage/plugin-notifications';
 import { SignalsDisplay } from '@backstage/plugin-signals';
+// import { oauth2AuthApiRef } from '@backstage/plugin-auth-react';
 
+// import { guestAuthApiRef } from '@backstage/core-plugin-api';
+// If the above isn't found, use this standard one:
+import { keycloakAuthApiRef, }from './apis';
+
+
+
+// import { keycloakAuthApiRef } from '@backstage/plugin-auth-react';
+
+ 
 const app = createApp({
   apis,
   bindRoutes({ bind }) {
@@ -57,11 +67,25 @@ const app = createApp({
       catalogIndex: catalogPlugin.routes.catalogIndex,
     });
   },
-  components: {
-    SignInPage: props => <SignInPage {...props} auto providers={['guest']} />,
-  },
-});
+components: {
+  SignInPage: props => (
+    <SignInPage
+      {...props}
+      auto
+      providers={[
+        {
+          id: 'oidc',
+          title: 'Keycloak',
+          message: 'Sign in using Keycloak',
+          apiRef: keycloakAuthApiRef,
+        },
+      ]}
+    />
+  ),
+},
 
+});
+ 
 const routes = (
   <FlatRoutes>
     <Route path="/" element={<Navigate to="catalog" />} />
@@ -99,7 +123,7 @@ const routes = (
     <Route path="/notifications" element={<NotificationsPage />} />
   </FlatRoutes>
 );
-
+ 
 export default app.createRoot(
   <>
     <AlertDisplay />
